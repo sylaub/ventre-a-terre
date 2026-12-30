@@ -1,6 +1,6 @@
 # Ventre à terre
 
-Jeu d'arcade 2D à défilement horizontal, style manga. Un cocker noir et blanc court dans Marseille (parc du Corbusier, rue taguée, Vieux-Port, Corniche) pour attraper de la nourriture, en évitant les rats.
+Jeu d'arcade 2D à défilement horizontal, style manga. Un cocker noir et blanc court dans Marseille (parc du Corbusier, rue taguée, Vieux-Port, Corniche, bateau, calanques) pour attraper de la nourriture, en évitant les rats.
 
 ## Jouer
 
@@ -11,7 +11,7 @@ Ouvrir `index.html` dans un navigateur : le fichier est autonome, sans dépendan
 - **Retomber sur un rat** : 30 points. Se faire mordre coûte une vie sur trois.
 
 - **Mode facile** : une bulle « ! » annonce chaque rat. **Mode normal** : seule la cachette bouge avant l'attaque.
-- **Quatre chapitres**, avec choix du chapitre de départ sur l'écran titre.
+- **Six chapitres**, avec choix du chapitre de départ sur l'écran titre.
 
 Pensé pour iPad (doigt et stylet), jouable aussi sur téléphone et à la souris.
 
