@@ -24,4 +24,10 @@ python3 build.py
 
 HTML5 Canvas 2D, décors en perspective calculée, Pointer Events, sons synthétisés avec Web Audio.
 
-Police : Dela Gothic One, licence dans `src/LICENSE-Dela-Gothic-One.txt`.
+## Droits et licences
+
+- **Code** : © 2026 Syl20, licence MIT (voir `LICENSE`).
+- **Portrait du cocker** (`src/dog.webp`, également intégré dans `index.html`) : © 2026 Syl20, d'après sa propre photographie. Tous droits réservés, non couvert par la licence MIT. Pour réutiliser le jeu, remplacez cette image par la vôtre.
+- **Police Dela Gothic One** : © 2020 The Dela Gothic Project Authors, SIL Open Font License 1.1 (voir `src/LICENSE-Dela-Gothic-One.txt`).
+
+Jeu réalisé avec l'aide de Claude (Anthropic).
