@@ -68,7 +68,7 @@ h1,.go,#score,#final,#combo{font-family:Dela,"Arial Black",sans-serif;font-weigh
 <div id="toast" role="status"></div>
 <section id="title" class="screen">
   <h1><span>Ventre</span><span>à terre</span></h1>
-  <p>Tracez des traits d’encre, le cocker court dessus pour attraper la nourriture. Touchez l’écran pour sauter par-dessus les rats.</p>
+  <p>Tracez des traits d’encre, le cocker court dessus pour attraper la nourriture. Touchez l’écran pour sauter, et retombez sur les rats pour marquer des points.</p>
   <div class="opt" role="group" aria-label="Difficulté"><button data-diff="0">Facile</button><button data-diff="1">Normal</button></div>
   <div class="opt" role="group" aria-label="Chapitre de départ"><button data-chap="0" aria-label="Chapitre 1, le parc">1</button><button data-chap="1" aria-label="Chapitre 2, la rue">2</button><button data-chap="2" aria-label="Chapitre 3, le Vieux-Port">3</button><button data-chap="3" aria-label="Chapitre 4, la Corniche">4</button><button data-chap="4" aria-label="Chapitre 5, le bateau">5</button><button data-chap="5" aria-label="Chapitre 6, les calanques">6</button></div>
   <small id="hint"></small>
@@ -719,6 +719,7 @@ function update(dt){
   d.tilt+=((d.on?Math.atan(clamp(d.sl||0,-1.4,1.4))*.8:clamp(d.vy/2600,-.3,.3))-d.tilt)*Math.min(1,dt*13);
   if(d.on&&Math.random()<dt*9)burst(d.x-50,d.y,1,d.line?[INK]:['#fff','#ccc'],70);
   cam=d.x-DX;
+  if(d.on)S.chain=0;
   // encre
   if(!S.cur)S.ink=Math.min(INKMAX,S.ink+330*dt);
   for(const l of S.lines)if(l!==S.cur)l.l-=dt;S.lines=S.lines.filter(l=>l.l>0&&l.x1>cam-200||l===S.cur);
@@ -735,12 +736,15 @@ function update(dt){
     if(n.st===1){n.t-=dt;n.o.shake-=dt;if(n.t<=0){n.st=2;n.o.shake=0;tone(1500,2600,.07,.09,'square');S.rats.push({x:n.o.x,y:-30,vx:-rnd(90,150)-DIF[S.stage]*30,vy:-rnd(200,300+DIF[S.stage]*70),f:1,hop:rnd(.6,1.4)});burst(n.o.x,-50,12,[['#555','#ddd'],['#fff','#777'],['#5fb0e8','#fff'],['#5c9a4a','#d9794a'],['#e8c27a','#fff'],['#7fae5a','#b58ad6']][S.stage],260)}}}
   for(const r of S.rats){r.x+=r.vx*dt;r.vy+=1600*dt;r.y+=r.vy*dt;if(r.dead){r.rot+=dt*12;continue}
     if(r.y>=0){r.y=0;r.vy=0;if((r.hop-=dt)<0&&r.x>d.x+60){r.hop=rnd(.8,1.6);if(Math.random()<.12+DIF[S.stage]*.26)r.vy=-rnd(300,420)}}
-    if(d.inv<=0&&!S.dead&&Math.abs(r.x-d.x-8)<46&&d.y>r.y-34&&d.y-88<r.y){
-      if(!d.on&&d.vy>60&&d.y<r.y-6){r.dead=1;r.rot=0;r.vy=-380;r.vx=260;d.vy=-520;d.jumps=1;S.score+=30;S.stomped++;S.shake=5;sfx.stomp();sfxText(r.x,-70,'BOING !',{k:36,c:YEL});hud()}
-      else bite(r)}}
+    if(!S.dead&&!d.on&&d.vy>0&&Math.abs(r.x-d.x-8)<66&&d.y<r.y-4&&d.y>r.y-60)stomp(r);
+    else if(d.inv<=0&&!S.dead&&Math.abs(r.x-d.x-8)<46&&d.y>r.y-34&&d.y-88<r.y)bite(r)}
   S.rats=S.rats.filter(r=>r.x>cam-120&&r.y<500&&r.x<cam+VW+300);
   if(!S.dead&&d.x>lv.L){S.wipe=.001;S.score+=S.lives*50;hud();sfx.page();sfx.win()}
 }
+function stomp(r){ // écraser par le haut : 50 points, de plus en plus si l'on enchaîne sans retoucher le sol
+  const d=S.dog;S.chain=Math.min(4,(S.chain||0)+1);S.combo++;S.comboT=3;const p=50*S.chain*mult();
+  r.dead=1;r.rot=0;r.vy=-380;r.vx=260;d.vy=-520;d.jumps=1;d.mood='happy';d.moodT=.5;S.score+=p;S.stomped++;S.shake=RM?0:5;sfx.stomp();tone(PENTA[S.chain*2],PENTA[S.chain*2],.18,.16,'triangle',.08);
+  sfxText(r.x+40,d.y-185,['','BOING !','DOUBLE !','TRIPLE !','SUPER !'][S.chain]+' +'+p,{k:36+S.chain*3,c:YEL,l:1});burst(r.x,r.y-30,14,[YEL,'#fff',INK],300);hud()}
 function bite(r){const d=S.dog;S.lives--;S.combo=0;d.inv=2;d.mood='hurt';d.moodT=1;S.shake=RM?0:16;S.stop=.13;S.flash=RM?0:.13;r.vx=190;r.vy=-340;r.f=-1;r.hop=9;
   sfxText(d.x+70,d.y-130,'CROC !',{k:66,c:RED,l:1});burst(d.x+50,d.y-50,18,[RED,'#fff',INK],380);sfx.bite();hud();if(d.on){d.vy=-330;d.on=false;d.jumps=1;d.y-=2}if(S.lives<=0){S.dead=1.5;sfx.over()}}
 function fx(dt){for(const p of S.parts){p.l-=dt;p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}S.parts=S.parts.filter(p=>p.l>0);for(const p of S.pops){p.l-=dt;p.y-=36*dt}S.pops=S.pops.filter(p=>p.l>0);S.shake*=Math.exp(-dt*8);S.flash-=dt}

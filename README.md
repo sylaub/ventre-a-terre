@@ -8,7 +8,7 @@ Ouvrir `index.html` dans un navigateur : le fichier est autonome, sans dépendan
 
 - **Tracer un trait** : crée une rampe d'encre sur laquelle le chien court.
 - **Toucher l'écran** : saut, puis second saut en l'air.
-- **Retomber sur un rat** : 30 points. Se faire mordre coûte une vie sur trois.
+- **Retomber sur un rat** : 50 points, puis 100, 150 et 200 si l'on enchaîne sans retoucher le sol, le tout multiplié par la série en cours. Se faire mordre coûte une vie sur trois.
 
 - **Mode facile** : une bulle « ! » annonce chaque rat. **Mode normal** : seule la cachette bouge avant l'attaque.
 - **Six chapitres**, avec choix du chapitre de départ sur l'écran titre.
