@@ -47,6 +47,7 @@ h1,.go,#score,#final,#combo{font-family:Dela,"Arial Black",sans-serif;font-weigh
 @media(max-width:560px){#title p{font-size:15px;margin:10px 0 8px;padding:7px 12px}#title{padding-top:max(3vh,env(safe-area-inset-top))}#hint{margin-bottom:8px}}
 .opt{display:flex;border:3px solid var(--ink);background:#fff;margin-bottom:8px}.opt button{min-width:50px;height:44px;padding:0 14px;background:none;font-weight:800}.opt button+button{border-left:3px solid var(--ink)}.opt button[aria-pressed=true]{background:var(--ink);color:#fff}
 #hint{background:#fff;padding:2px 8px;font-size:15px;margin-bottom:14px;max-width:24em}
+#ver{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:var(--ink);color:#fff;padding:3px 10px;font-size:14px;font-variant-numeric:tabular-nums}
 #menu{margin-top:18px;background:#fff;border:3px solid var(--ink);height:46px;padding:0 24px;font-weight:800}
 @media(max-height:560px){#title p,#hint{display:none}#title h1{font-size:34px;margin-bottom:8px}#title .go,#over .go{min-height:50px;font-size:21px;padding:6px 30px 9px}#final{font-size:60px}#menu{margin-top:10px}#over p{margin-bottom:10px}}
 @media(orientation:landscape){#title{justify-content:center;width:56%}}
@@ -73,6 +74,7 @@ h1,.go,#score,#final,#combo{font-family:Dela,"Arial Black",sans-serif;font-weigh
   <div class="opt" role="group" aria-label="Chapitre de départ"><button data-chap="0" aria-label="Chapitre 1, le parc">1</button><button data-chap="1" aria-label="Chapitre 2, la rue">2</button><button data-chap="2" aria-label="Chapitre 3, le Vieux-Port">3</button><button data-chap="3" aria-label="Chapitre 4, la Corniche">4</button><button data-chap="4" aria-label="Chapitre 5, le bateau">5</button><button data-chap="5" aria-label="Chapitre 6, les calanques">6</button></div>
   <small id="hint"></small>
   <button id="play" class="go">Jouer</button>
+  <span id="ver"></span>
 </section>
 <section id="over" class="screen" hidden><h1 id="oh"></h1><div id="final"></div><p id="stats"></p><button id="again" class="go">Rejouer</button><button id="menu">Menu</button></section>
 <img id="dog" alt="" hidden src="data:image/webp;base64,{{DOG}}">
@@ -84,7 +86,8 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot,pick=a=>a[Math.random()*a.length|0];
 const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
 /* Repère : y=0 au sol, négatif vers le haut ; z=0 plan du chien, z>0 vers le fond. */
-const F=900,E=250; let diff=1,chap=0; /* diff : 0 facile (bulles), 1 normal */
+const F=900,E=250; const VERSION='1.1'; /* à augmenter à chaque modification ; affiché sur l'accueil */
+let diff=1,chap=0; /* diff : 0 facile (bulles), 1 normal */
 let W,H,D,U,VW,VH,G,CX,DX,cam=0,T=0,mode='title',S=null,best=0,muted=false,tone1,tone2,spr={};
 try{diff=localStorage.getItem('ventre-diff')==='0'?0:1;muted=localStorage.getItem('ventre-mute')==='1'}catch(e){}
 
@@ -693,7 +696,7 @@ function build(st){
   sc.sort((a,b)=>b.z-a.z);return{sc,food,nests,plats,L};
 }
 const gateDraw=KIND.gate.d;KIND.gate.d=o=>gateDraw({t:o.label});
-function load(st){step=0;nextBeat=0;S.stage=st;S.lv=build(st);Object.assign(S.dog,{x:120,y:0,vy:0,on:true,jumps:0,sl:0,line:false,mood:'',inv:1.5,tilt:0});S.lines=[];S.rats=[];S.cur=null;S.ink=INKMAX;S.banner=2.6}
+function load(st){step=0;nextBeat=0;S.stage=st;S.lv=build(st);Object.assign(S.dog,{x:120,y:0,vy:0,on:true,jumps:0,sl:0,line:false,mood:'',inv:1.5,blink:0,tilt:0});S.lines=[];S.rats=[];S.cur=null;S.ink=INKMAX;S.banner=2.6}
 const INKMAX=1050;
 function start(){audio();S={dog:{x:0,y:0,vy:0,ph:0,run:1,tilt:0,on:true,jumps:0,mood:'',moodT:0,inv:0},lines:[],rats:[],parts:[],pops:[],score:0,combo:0,comboT:0,lives:3,eaten:0,stomped:0,t:0,shake:0,stop:0,dead:0,flash:0,wipe:0,ink:INKMAX,hint:0};
   load(chap);mode='play';$('title').hidden=$('over').hidden=true;$('hud').hidden=false;hud();toast('Tracez une rampe devant le cocker, ou touchez pour sauter',6);sfx.bark();sfx.page()}
@@ -709,7 +712,7 @@ function surface(x,lo,hi){ // surface la plus haute entre lo (haut) et hi (bas)
   for(const l of S.lines){if(x<l.x0||x>l.x1)continue;const q=l.p;for(let i=1;i<q.length;i++){const a=q[i-1],c=q[i];if((a.x<=x&&c.x>=x)||(c.x<=x&&a.x>=x)){const w=c.x-a.x;t(Math.abs(w)<.01?Math.min(a.y,c.y):a.y+(c.y-a.y)*(x-a.x)/w)}}}
   return b}
 function update(dt){
-  const d=S.dog,lv=S.lv;S.t+=dt;d.inv-=dt;S.banner-=dt;
+  const d=S.dog,lv=S.lv;S.t+=dt;d.inv-=dt;d.blink-=dt; /* blink : clignote seulement après une morsure */ S.banner-=dt;
   if((d.moodT-=dt)<0)d.mood='';if(S.combo&&(S.comboT-=dt)<0){S.combo=0;hud()}
   const v=(285+DIF[S.stage]*28+d.x/lv.L*35)*(d.line?1.14:1),dx=v*dt,py=d.y;d.x+=dx;d.ph+=dt*v/22;
   if(d.on){const y=surface(d.x,d.y-dx*3.6-6,d.y+dx*3+6);
@@ -745,7 +748,7 @@ function stomp(r){ // écraser par le haut : 50 points, de plus en plus si l'on 
   const d=S.dog;S.chain=Math.min(4,(S.chain||0)+1);S.combo++;S.comboT=3;const p=50*S.chain*mult();
   r.dead=1;r.rot=0;r.vy=-380;r.vx=260;d.vy=-520;d.jumps=1;d.mood='happy';d.moodT=.5;S.score+=p;S.stomped++;S.shake=RM?0:5;sfx.stomp();tone(PENTA[S.chain*2],PENTA[S.chain*2],.18,.16,'triangle',.08);
   sfxText(r.x+40,d.y-185,['','BOING !','DOUBLE !','TRIPLE !','SUPER !'][S.chain]+' +'+p,{k:36+S.chain*3,c:YEL,l:1});burst(r.x,r.y-30,14,[YEL,'#fff',INK],300);hud()}
-function bite(r){const d=S.dog;S.lives--;S.combo=0;d.inv=2;d.mood='hurt';d.moodT=1;S.shake=RM?0:16;S.stop=.13;S.flash=RM?0:.13;r.vx=190;r.vy=-340;r.f=-1;r.hop=9;
+function bite(r){const d=S.dog;S.lives--;S.combo=0;d.inv=d.blink=2;d.mood='hurt';d.moodT=1;S.shake=RM?0:16;S.stop=.13;S.flash=RM?0:.13;r.vx=190;r.vy=-340;r.f=-1;r.hop=9;
   sfxText(d.x+70,d.y-130,'CROC !',{k:66,c:RED,l:1});burst(d.x+50,d.y-50,18,[RED,'#fff',INK],380);sfx.bite();hud();if(d.on){d.vy=-330;d.on=false;d.jumps=1;d.y-=2}if(S.lives<=0){S.dead=1.5;sfx.over()}}
 function fx(dt){for(const p of S.parts){p.l-=dt;p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}S.parts=S.parts.filter(p=>p.l>0);for(const p of S.pops){p.l-=dt;p.y-=36*dt}S.pops=S.pops.filter(p=>p.l>0);S.shake*=Math.exp(-dt*8);S.flash-=dt}
 function panel(h,b,s){$('oh').textContent=h;$('again').textContent=b;$('final').textContent=S.score;$('stats').textContent=s;$('over').hidden=false;$('hud').hidden=true;$('toast').classList.remove('on')}
@@ -777,7 +780,7 @@ function drawPlay(){
   g.fillStyle='#0003';circ(DX+4,G+3,Math.max(26,66+d.y*.12),9);g.fill();for(const r of S.rats)if(!r.dead){circ(r.x-cam,G+3,34,6);g.fill()}
   S.lines.forEach(brush);S.lv.food.forEach(drawFood);S.rats.forEach(drawRat);
   for(const n of S.lv.nests)if(!diff&&n.st===1)alertBubble(n);
-  if(!(d.inv>0&&S.t>1.5&&!S.dead&&S.lives<3&&T*12%1<.35))drawDog(DX,G+d.y,1.02,1,d.ph,d.tilt,d.on?0:d.vy||1,S.dead?'hurt':d.mood);
+  if(!(d.blink>0&&!S.dead&&T*12%1<.35))drawDog(DX,G+d.y,1.02,1,d.ph,d.tilt,d.on?0:d.vy||1,S.dead?'hurt':d.mood);
   for(const p of S.parts){g.globalAlpha=clamp(p.l*4,0,1);const x=p.x-cam,y=G+p.y;g.save();g.translate(x,y);g.rotate(p.a+T*4);path(-p.r,0,0,-p.r*.6,p.r,0,0,p.r*.6);g.fillStyle=p.c;g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.stroke();g.restore()}g.globalAlpha=1;
   scenery(S.lv.sc,false);
   if(d.line&&!RM)speed(1);
@@ -855,6 +858,7 @@ const PLACES=['Le parc du Corbusier','Une rue de Marseille','Le Vieux-Port','La 
 function opts(){for(const b of document.querySelectorAll('.opt button'))b.setAttribute('aria-pressed',+(b.dataset.diff??b.dataset.chap)===(b.dataset.diff?diff:chap));if(!TS||TS.st!==chap)TS={...titleScene(chap),t:T,w:!!TS};$('hint').textContent=(diff?'Normal : guettez les cachettes qui bougent':'Facile : une bulle annonce chaque rat')+'. Départ : '+PLACES[chap]+'.'}
 for(const b of document.querySelectorAll('.opt button'))b.onclick=()=>{if(b.dataset.diff){diff=+b.dataset.diff;try{localStorage.setItem('ventre-diff',diff)}catch(e){}}else chap=+b.dataset.chap;opts()};opts();
 $('menu').onclick=()=>{mode='title';S=null;$('over').hidden=$('hud').hidden=true;$('title').hidden=false};
+$('ver').textContent='v'+VERSION;
 $('play').onclick=start;$('again').onclick=()=>{if(mode==='pause'){mode='play';$('over').hidden=true;$('hud').hidden=false}else start()};$('pause').onclick=pause;
 const setMute=()=>{$('waves').style.display=muted?'none':'';$('mute').setAttribute('aria-label',muted?'Activer le son':'Couper le son');if(ac)out.gain.setTargetAtTime(muted?0:1.5,ac.currentTime,.02)};
 $('mute').onclick=()=>{muted=!muted;try{localStorage.setItem('ventre-mute',muted?'1':'0')}catch(e){}setMute()};setMute();
