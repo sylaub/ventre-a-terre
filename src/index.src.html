@@ -736,7 +736,7 @@ function update(dt){
     if(n.st===1){n.t-=dt;n.o.shake-=dt;if(n.t<=0){n.st=2;n.o.shake=0;tone(1500,2600,.07,.09,'square');S.rats.push({x:n.o.x,y:-30,vx:-rnd(90,150)-DIF[S.stage]*30,vy:-rnd(200,300+DIF[S.stage]*70),f:1,hop:rnd(.6,1.4)});burst(n.o.x,-50,12,[['#555','#ddd'],['#fff','#777'],['#5fb0e8','#fff'],['#5c9a4a','#d9794a'],['#e8c27a','#fff'],['#7fae5a','#b58ad6']][S.stage],260)}}}
   for(const r of S.rats){r.x+=r.vx*dt;r.vy+=1600*dt;r.y+=r.vy*dt;if(r.dead){r.rot+=dt*12;continue}
     if(r.y>=0){r.y=0;r.vy=0;if((r.hop-=dt)<0&&r.x>d.x+60){r.hop=rnd(.8,1.6);if(Math.random()<.12+DIF[S.stage]*.26)r.vy=-rnd(300,420)}}
-    if(!S.dead&&!d.on&&d.vy>0&&Math.abs(r.x-d.x-8)<66&&d.y<r.y-4&&d.y>r.y-60)stomp(r);
+    if(!S.dead&&!d.on&&d.vy>0&&Math.abs(r.x-d.x-8)<(diff?42:66)&&d.y<r.y-(diff?7:4)&&d.y>r.y-(diff?36:60))stomp(r); // zone plus étroite en mode normal
     else if(d.inv<=0&&!S.dead&&Math.abs(r.x-d.x-8)<46&&d.y>r.y-34&&d.y-88<r.y)bite(r)}
   S.rats=S.rats.filter(r=>r.x>cam-120&&r.y<500&&r.x<cam+VW+300);
   if(!S.dead&&d.x>lv.L){S.wipe=.001;S.score+=S.lives*50;hud();sfx.page();sfx.win()}
