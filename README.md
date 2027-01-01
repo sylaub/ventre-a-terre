@@ -27,6 +27,12 @@ python3 build.py
 
 HTML5 Canvas 2D, décors en perspective calculée, Pointer Events, sons synthétisés avec Web Audio.
 
+## Sécurité et vie privée
+
+- Aucune donnée collectée, aucun traceur, aucune connexion vers un autre site. Seuls le record, le mode et le réglage du son sont gardés dans le navigateur.
+- Aucune bibliothèque externe.
+- Une politique de sécurité du contenu (CSP), calculée par `build.py`, n'autorise que le script et les styles du jeu. Ne pas modifier `index.html` à la main : il ne fonctionnerait plus.
+
 ## Droits et licences
 
 - **Code** : © 2026 Syl20, licence MIT (voir `LICENSE`).

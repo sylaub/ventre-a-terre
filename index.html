@@ -7,6 +7,8 @@
 -->
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7iCS70PXdw3qfymGYqtDmzWHelRrmG6LsF/chUZQmjg='; style-src 'sha256-42iSSaTPXGM/3rdpf6abt8zs7mMTVp0hbW221nhAPQk='; img-src 'self' data:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Ventre à terre</title>
 <meta name="claude:search" content="Jeu de plateforme et de course 2D à défilement horizontal, style manga noir et blanc avec touches de couleur. On trace des traits d'encre au doigt ou au stylet pour créer des rampes ; un cocker noir et blanc court dessus et attrape de la nourriture dans le parc du Corbusier puis une rue de Marseille, en évitant les rats. Score, trois vies, deux chapitres. Endless runner, side-scroller, line drawing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -89,7 +91,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot,pick=a=>a[Math.random()*a.length|0];
 const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
 /* Repère : y=0 au sol, négatif vers le haut ; z=0 plan du chien, z>0 vers le fond. */
-const F=900,E=250; const VERSION='1.2'; /* à augmenter à chaque modification ; affiché sur l'accueil */
+const F=900,E=250; const VERSION='1.3'; /* à augmenter à chaque modification ; affiché sur l'accueil */
 let diff=1,chap=0; /* diff : 0 facile (bulles), 1 normal */
 let W,H,D,U,VW,VH,G,CX,DX,cam=0,T=0,mode='title',S=null,best=0,muted=false,tone1,tone2,spr={};
 try{diff=localStorage.getItem('ventre-diff')==='0'?0:1;muted=localStorage.getItem('ventre-mute')==='1'}catch(e){}
