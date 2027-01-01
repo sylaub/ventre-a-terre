@@ -4,7 +4,7 @@ Jeu d'arcade 2D à défilement horizontal, style manga. Un cocker noir et blanc 
 
 ## Jouer
 
-Ouvrir `index.html` dans un navigateur : le fichier est autonome, sans dépendance ni connexion.
+Ouvrir `index.html` dans un navigateur : le fichier est autonome, sans dépendance ni connexion. Les deux fichiers d'icône ne servent qu'au raccourci d'écran d'accueil.
 
 - **Tracer un trait** : crée une rampe d'encre sur laquelle le chien court.
 - **Toucher l'écran** : saut, puis second saut en l'air.
@@ -30,7 +30,7 @@ HTML5 Canvas 2D, décors en perspective calculée, Pointer Events, sons synthét
 ## Droits et licences
 
 - **Code** : © 2026 Syl20, licence MIT (voir `LICENSE`).
-- **Portrait du cocker** (`src/dog.webp`, également intégré dans `index.html`) : © 2026 Syl20, d'après sa propre photographie. Tous droits réservés, non couvert par la licence MIT. Pour réutiliser le jeu, remplacez cette image par la vôtre.
+- **Portrait du cocker** (`src/dog.webp`, également intégré dans `index.html` et dans les icônes `apple-touch-icon.png` et `icon-512.png`) : © 2026 Syl20, d'après sa propre photographie. Tous droits réservés, non couvert par la licence MIT. Pour réutiliser le jeu, remplacez cette image par la vôtre.
 - **Police Dela Gothic One** : © 2020 The Dela Gothic Project Authors, SIL Open Font License 1.1 (voir `src/LICENSE-Dela-Gothic-One.txt`).
 
 Jeu réalisé avec l'aide de Claude (Anthropic).

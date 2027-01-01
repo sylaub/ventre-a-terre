@@ -11,6 +11,9 @@
 <meta name="claude:search" content="Jeu de plateforme et de course 2D à défilement horizontal, style manga noir et blanc avec touches de couleur. On trace des traits d'encre au doigt ou au stylet pour créer des rampes ; un cocker noir et blanc court dessus et attrape de la nourriture dans le parc du Corbusier puis une rue de Marseille, en évitant les rats. Score, trois vies, deux chapitres. Endless runner, side-scroller, line drawing game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ventre à terre">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <style>
 @font-face{font-family:Dela;src:url(data:font/woff2;base64,{{FONT}}) format("woff2")}
 :root{--ink:#111;--paper:#fff;--red:#e0322b;--yel:#f8cf22}
@@ -86,7 +89,7 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot,pick=a=>a[Math.random()*a.length|0];
 const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
 /* Repère : y=0 au sol, négatif vers le haut ; z=0 plan du chien, z>0 vers le fond. */
-const F=900,E=250; const VERSION='1.1'; /* à augmenter à chaque modification ; affiché sur l'accueil */
+const F=900,E=250; const VERSION='1.2'; /* à augmenter à chaque modification ; affiché sur l'accueil */
 let diff=1,chap=0; /* diff : 0 facile (bulles), 1 normal */
 let W,H,D,U,VW,VH,G,CX,DX,cam=0,T=0,mode='title',S=null,best=0,muted=false,tone1,tone2,spr={};
 try{diff=localStorage.getItem('ventre-diff')==='0'?0:1;muted=localStorage.getItem('ventre-mute')==='1'}catch(e){}
