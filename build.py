@@ -10,7 +10,10 @@ b64 = lambda name: base64.b64encode((src / name).read_bytes()).decode()
 
 html = (src / "index.src.html").read_text(encoding="utf-8")
 html = html.replace("{{FONT}}", b64("dela-gothic-one-latin-400-normal.woff2"))
-html = html.replace("{{DOG}}", b64("dog.webp"))
+for nom in ("vera", "hector", "prune", "croquis"):
+    html = html.replace("{{PH_" + nom + "}}", b64(f"portraits/{nom}.webp"))
+ORDRE = ["base", "aliments", "vera", "croquis", "chiens", "commun", "marseille", "bruxelles", "lyon", "jeu"]
+html = html.replace("{{JS}}", "\n".join((src / "js" / f"{f}.js").read_text(encoding="utf-8").rstrip() for f in ORDRE))
 
 
 def empreinte(balise):
